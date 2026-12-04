@@ -411,7 +411,7 @@ extension AIEnhancementSettingsView {
             )
 
             ScrollViewReader { proxy in
-                ScrollView(.vertical, showsIndicators: false) {
+                FluidScrollView(.vertical, showsIndicators: false) {
                     LazyVStack(spacing: 6) {
                         ForEach(filteredItems) { item in
                             self.providerCard(item)
@@ -817,8 +817,7 @@ extension AIEnhancementSettingsView {
                 .frame(width: 124, alignment: .leading)
 
             Toggle("", isOn: self.privateAIPrefixCacheBinding)
-                .toggleStyle(.switch)
-                .controlSize(.mini)
+                .fluidSwitch()
                 .labelsHidden()
                 .disabled(isBusy)
                 .help("Keeps Fluid-1 ready so your first dictation finishes sooner.")
@@ -880,8 +879,7 @@ extension AIEnhancementSettingsView {
                 .frame(width: 124, alignment: .leading)
 
             Toggle("", isOn: self.privateAIBoostBinding)
-                .toggleStyle(.switch)
-                .controlSize(.mini)
+                .fluidSwitch()
                 .labelsHidden()
                 .disabled(isBusy)
                 .help("Uses extra local acceleration so Fluid-1 finishes faster.")
@@ -1882,7 +1880,7 @@ extension AIEnhancementSettingsView {
                         Divider()
                         FluidManagementRow(title: "Faster first result", detail: "Keep the model ready between dictations.") {
                             Toggle("Faster first result", isOn: self.privateAIPrefixCacheBinding)
-                                .labelsHidden().toggleStyle(.switch).disabled(isBusy)
+                                .labelsHidden().fluidSwitch().disabled(isBusy)
                         }
                         Divider()
                         FluidManagementRow(title: "Free memory when idle", detail: "Experimental. Unloads the model after a quiet period and reloads it as you start speaking.") {
@@ -1897,7 +1895,7 @@ extension AIEnhancementSettingsView {
                             Divider()
                             FluidManagementRow(title: "Faster results", detail: "Extra local acceleration. Uses more memory.") {
                                 Toggle("Faster results", isOn: self.privateAIBoostBinding)
-                                    .labelsHidden().toggleStyle(.switch).disabled(isBusy)
+                                    .labelsHidden().fluidSwitch().disabled(isBusy)
                             }
                         }
                     }
@@ -2393,8 +2391,7 @@ extension AIEnhancementSettingsView {
 
             HStack(spacing: 16) {
                 Toggle("", isOn: self.$viewModel.editingReasoningEnabled)
-                    .toggleStyle(.switch)
-                    .controlSize(.small)
+                    .fluidSwitch()
                 Text(self.viewModel.editingReasoningEnabled ? "Enabled" : "Disabled")
                     .font(.fluidSystem(.caption))
                     .foregroundStyle(self.viewModel.editingReasoningEnabled ? self.theme.palette.accent : .secondary)
